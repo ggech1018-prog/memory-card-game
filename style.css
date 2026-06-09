@@ -1,0 +1,99 @@
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    color: white;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+.container {
+    text-align: center;
+    width: 95%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+}
+@media (max-width: 450px) {
+    .game-board {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+.card {
+    aspect-ratio: 1 / 1;
+    background: #ffffff;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: transparent;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    border: 2px solid transparent;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card.flipped {
+    background: #f8f9fa;
+    color: #333;
+    transform: rotateY(180deg);
+    border-color: #fdbb2d;
+}
+
+.hidden { display: none; }
+
+#win-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(to right, #00b09b, #96c93d);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 1000; 
+    width: 80%;
+    max-width: 300px;
+}
+
+button {
+    padding: 12px 25px;
+    margin-top: 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 30px;
+    background: #333;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    pointer-events: auto; 
+    z-index: 1001; 
+}
+
+button:hover {
+    background: #000;
+    transform: scale(1.1);
+}
